@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赞赏 · 酷词岛 KuCiDao</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#0a1a36; color:#eaf2ff; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:32px 20px 48px; }
+  h1 { font-size:22px; font-weight:700; letter-spacing:1px; }
+  .sub { margin-top:8px; font-size:13px; color:#9db8dd; text-align:center; line-height:1.7; }
+  .card { background:#fff; border-radius:16px; padding:18px; margin-top:22px; width:100%; max-width:340px; text-align:center; display:none; }
+  .card img { width:100%; max-width:300px; display:block; margin:0 auto; }
+  .card .way { color:#333; font-size:15px; font-weight:600; margin-bottom:10px; }
+  .card .tip { color:#888; font-size:12px; margin-top:10px; line-height:1.6; }
+  .foot { margin-top:26px; font-size:12px; color:#6f87ad; text-align:center; line-height:1.8; max-width:340px; }
+  a { color:#64d8cb; }
+</style>
+<script>
+  var ALIPAY_URL = "https://qr.alipay.com/fkx16497vuyonnjk1z8uo3c";
+  var ua = navigator.userAgent;
+  function show(id){ var el=document.getElementById(id); if(el) el.style.display='block'; }
+  window.onload = function(){
+    if (/AlipayClient/i.test(ua)) {
+      location.replace(ALIPAY_URL);
+    } else if (/MicroMessenger/i.test(ua)) {
+      show('wechat');
+    } else {
+      show('wechat'); show('alipay');
+    }
+  };
+</script>
+</head>
+<body>
+  <h1>酷词岛 KuCiDao</h1>
+  <p class="sub">免费开源的酷狗歌词灵动岛模块<br>赞赏自愿，不解锁功能、不兑换权益</p>
+
+  <div class="card" id="wechat">
+    <div class="way">微信赞赏</div>
+    <img src="wechat-pay.png" alt="微信收款码">
+    <div class="tip">长按图片，识别二维码付款</div>
+  </div>
+
+  <div class="card" id="alipay">
+    <div class="way">支付宝赞赏</div>
+    <img src="alipay-pay.png" alt="支付宝收款码">
+    <div class="tip">长按图片，识别二维码付款</div>
+  </div>
+
+  <p class="foot">用支付宝扫一扫会直接跳到付款页；微信内请长按识别。<br>也可以走爱发电（有赞赏记录）：<a href="https://afdian.com/a/kucidao">afdian.com/a/kucidao</a></p>
+</body>
+</html>
