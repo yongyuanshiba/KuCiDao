@@ -633,7 +633,7 @@ class IslandMediaSessionSource(
             lockedSkipWaveLead = remAtArmMs >= 3_000L
             lockedForceWaveOnly = remAtArmMs < 3_000L
         } else if (reason == "seek_back_to_intro" || reason == "seek_in_intro") {
-            // v1.4.5-fix13 B（Quick 裁决＋老大 19:54 定）：前奏内拖动不再跳波浪——Renderer 的
+            // v1.4.5-fix13 B（问题裁决）：前奏内拖动不再跳波浪——Renderer 的
             // isInIntroWaveLeadPhase 本就按落点算剩余波浪段（剩多少走多少、过窗直接出数字）；
             // 仅落点离首句不足 3s 时整段只显波浪不出数字，防数字一闪而过
             lockedSkipWaveLead = false
@@ -3338,7 +3338,7 @@ class IslandMediaSessionSource(
                     lastTimelineFallbackIndex = seg.prevIdx
                     timelineFallbackActive = true
                     // v1.4.5-fix10 F10-3：段界随武装一并发给 Renderer——起点取静默模型口径（目标−段长）；
-                    // 跳跃落点在段头 1500ms 内视为「拖回开头」，跳过波浪段直接出数字（与前奏 seek_back_to_intro 同规，用户 2026-11-24 拍板）
+                    // 跳跃落点在段头 1500ms 内视为「拖回开头」，跳过波浪段直接出数字（与前奏 seek_back_to_intro 同规，2026-11-24 确认）
                     activeInterludeStartMs = seg.targetNextPosMs - seg.gapMs
                     activeInterludeSkipWaveLead = isJumpEvent && posMs >= activeInterludeStartMs &&
                         (posMs - activeInterludeStartMs) <= 1_500L

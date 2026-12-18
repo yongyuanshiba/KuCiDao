@@ -12,8 +12,8 @@ android {
         applicationId = "com.vivo.islandlyric"
         minSdk = 31
         targetSdk = 35
-        versionCode = 60
-        versionName = "1.4.6.3"
+        versionCode = 72
+        versionName = "1.4.7.5"
     }
 
     buildTypes {

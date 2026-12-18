@@ -622,7 +622,7 @@ class SettingsActivity : ComponentActivity() {
         Toast.makeText(this, "请先在 LSPosed 启用模块并重启", Toast.LENGTH_LONG).show()
     }
 
-    /** v1.4.5-fix17（老大提议）：清空诊断日志——文件同进程直接截断，岛进程侧内存环/队列经 PREF_DIAG_CLEAR_AT 时间戳同步清理 */
+    /** v1.4.5-fix17：清空诊断日志——文件同进程直接截断，岛进程侧内存环/队列经 PREF_DIAG_CLEAR_AT 时间戳同步清理 */
     private fun clearDiagLog() {
         val file = File(filesDir, Const.DIAG_LOG_FILE_NAME)
         runCatching { if (file.exists()) file.writeText("") }
@@ -1397,7 +1397,7 @@ private fun GeneralTabContent(
             onValueChange = { cb.onShimmerLevelChanged(it.roundToInt()) }
         )
         CardHairline(isDark)
-        // v1.4.5-fix13 改版（老大 19:50 点名）：样式选择改弹小框——行内只留一行，点开才出名单，不占版面
+        // v1.4.5-fix13 改版（交互调整）：样式选择改弹小框——行内只留一行，点开才出名单，不占版面
         PickerSettingRow(
             title = "前奏流光样式",
             subtitle = "点选切换，强度档位对每种样式都生效；仅长前奏倒计时段显示",
@@ -1408,7 +1408,7 @@ private fun GeneralTabContent(
             onSelect = { cb.onShimmerStyleChanged(it) }
         )
         CardHairline(isDark)
-        // v1.4.5-fix13 C（老大 19:47 定）：流光两枚独立开关——倒计时流光管长前奏倒计时区，整岛流光管整个宽胶囊背景层，可同时开
+        // v1.4.5-fix13 C（19:47 确认）：流光两枚独立开关——倒计时流光管长前奏倒计时区，整岛流光管整个宽胶囊背景层，可同时开
         SwitchSettingRow(
             title = "倒计时流光",
             subtitle = "长前奏（≥28 秒）倒计时区域的流光，样式与强度用上方设置",
@@ -1863,7 +1863,7 @@ private fun SwitchSettingRow(
 }
 
 /** v1.4.5-fix12 追加：离散选项点选标签排（每行 4 个，名字全可见，点哪个选哪个） */
-// v1.4.5-fix13：选择小框走页内玻璃浮层（老大 19:52 点名沿用液态玻璃、别另起样式显突兀）——
+// v1.4.5-fix13：选择小框走页内玻璃浮层（沿用液态玻璃样式）——
 // 不用系统 Dialog 窗口（跨窗口采不到本页 backdrop），浮层与底部玻璃栏同为 pageBackdrop 的兄弟节点、同款玻璃配方。
 private data class PickerRequest(
     val title: String,
@@ -1895,7 +1895,7 @@ private fun PickerSettingRow(
     val accent = if (isDark) Color(0xFF0A84FF) else Color(0xFF007AFF)
     val opener = LocalPickerOpener.current
     var rowCenterYPx by remember { mutableFloatStateOf(-1f) }
-    // vc57：按压反馈改自绘底板——默认 indication 的状态层盖满整行、直角深灰（老大录屏点名）。
+    // vc57：按压反馈改自绘底板——默认 indication 的状态层盖满整行、直角深灰（录屏反馈）。
     // interactions 流顺序驱动 Animatable：Press 先把底板推到位、Release/Cancel 再淡出，同协程顺序执行，
     // 快速轻点也至少闪一下；滚动接管手势时父级 verticalScroll 会发 Cancel，底板随即淡出。
     val interaction = remember { MutableInteractionSource() }
@@ -1989,7 +1989,7 @@ private fun PickerGlassOverlay(
     val textSecondary = if (isDark) Color(0xFF8E8E93) else Color(0xFF6E6E73)
     val accent = if (isDark) Color(0xFF0A84FF) else Color(0xFF007AFF)
     // vc57 B1：tint 浅 45%→65%（深 70% 不动）、blur 10→16dp、lens 18/22→10/12——
-    // 旧配方压不住糊开的黑字、成灰团，折射位移又让糊影与真字对不上位（老大录屏点名）
+    // 旧配方压不住糊开的黑字、成灰团，折射位移又让糊影与真字对不上位（录屏反馈）
     val containerColor = if (isDark) Color(0xFF1C1C1E).copy(0.70f) else Color(0xFFFFFFFF).copy(0.65f)
     val opening = transitionState.targetState
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -2018,9 +2018,9 @@ private fun PickerGlassOverlay(
             val scrimInteraction = remember { MutableInteractionSource() }
             Box(modifier = Modifier.fillMaxSize()) {
                 // vc58（双审定版）：灰的真根因是这层 clickable 的默认按压 indication——无 Material 主题时
-                // 按下会在整个可点区铺 30% 黑直角矩形，按住不松就一直灰、松手当帧消失（老大原话
+                // 按下会在整个可点区铺 30% 黑直角矩形，按住不松就一直灰、松手当帧消失（交互说明
                 // 「一直按着不取消那个弹窗，就会一直灰着」；亮度算术 222.6×0.75×0.7＝116.9 与实测
-                // 静止 115.5 互证）。故 indication=null 根治；蒙层本身按老大「不要灰」浅色归 0、
+                // 静止 115.5 互证）。故 indication=null 根治；蒙层本身浅色蒙层强度归 0、
                 // 深色留 0.08 保底分层，仍 ×p 同帧进退；退场期间不再接点击。
                 Box(
                     modifier = Modifier
@@ -2115,7 +2115,7 @@ private fun PickerGlassOverlay(
                         fontWeight = FontWeight.SemiBold
                     )
                 )
-                // fix15：删掉 0.6dp 横线——层次改靠间距与选中态胶囊底板（用户点名横线丑）
+                // fix15：删掉 0.6dp 横线——层次改靠间距与选中态胶囊底板（反馈指出横线影响视觉）
                 Column(
                     modifier = Modifier
                         .weight(1f, fill = false)

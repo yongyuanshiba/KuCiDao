@@ -98,12 +98,12 @@ object Const {
     const val PREF_PERSISTENT_WAVE_ENABLED = "island_persistent_wave_enabled"
     const val PREF_SHIMMER_LEVEL = "island_shimmer_level"
     const val PREF_SHIMMER_STYLE = "island_shimmer_style"
-    // v1.4.5-fix13 C：流光两枚独立开关（老大 19:47 定）——倒计时流光与整岛流光各管各的，样式/强度共用
+    // v1.4.5-fix13 C：流光两枚独立开关（19:47 确认）——倒计时流光与整岛流光各管各的，样式/强度共用
     const val PREF_SHIMMER_COUNTDOWN_ENABLED = "island_shimmer_countdown_enabled"
     const val PREF_ISLAND_SHIMMER_ENABLED = "island_island_shimmer_enabled"
     // v1.4.5-fix16：诊断级别（false＝精简：EDGE_CHECK/SCROLL_DIAG 默认关；true＝详细全开）
     const val PREF_DIAG_DETAILED = "island_diag_detailed"
-    // v1.4.5-fix17（老大 2026-11-25 提议）：诊断日志总开关（默认开精简档）＋清空时间戳（岛进程据此清内存环与队列）
+    // v1.4.5-fix17（2026-11-25 调整）：诊断日志总开关（默认开精简档）＋清空时间戳（岛进程据此清内存环与队列）
     const val PREF_DIAG_LOG_ENABLED = "island_diag_log_enabled"
     const val PREF_DIAG_CLEAR_AT = "island_diag_clear_at"
     const val PREF_DUAL_LINE_SUB_TEXT_SIZE_SP = "island_dual_line_sub_text_size_sp"
@@ -229,7 +229,7 @@ object Const {
     const val LINE_TRANSITION_MODE_DEFAULT = 0
     const val LINE_TRANSITION_MODE_MIN = 0
     const val LINE_TRANSITION_MODE_MAX = 4
-    /** vc55：横屏岛行为 0=摘岛（连原厂一起藏） 1=默认岛（还原＋让位） 2=歌词岛（现状），默认摘岛（老大 2026-11-26 拍板） */
+    /** vc55：横屏岛行为 0=摘岛（连原厂一起藏） 1=默认岛（还原＋让位） 2=歌词岛（现状），默认摘岛（2026-11-26 确认） */
     const val LANDSCAPE_MODE_DEFAULT = 0
     const val LANDSCAPE_MODE_MIN = 0
     const val LANDSCAPE_MODE_MAX = 2
@@ -410,17 +410,17 @@ object Const {
     const val HALO_MIN_HSL_LIGHTNESS = 0.65f
     const val HALO_FALLBACK_CUTOUT_HALF_W_PX = 49f
 
-    /** 前奏倒计时流光强度档位（v1.4.5-fix12，老大定：多加几档自选）：0=淡（fix11 原强度）/ 1=中 / 2=亮 */
+    /** 前奏倒计时流光强度档位（v1.4.5-fix12，增加多档可选项）：0=淡（fix11 原强度）/ 1=中 / 2=亮 */
     const val SHIMMER_LEVEL_DEFAULT = 0
     const val SHIMMER_LEVEL_MIN = 0
     const val SHIMMER_LEVEL_MAX = 2
 
-    /** 前奏倒计时流光样式（v1.4.5-fix12，老大 2026-11-24 圈定）：0=横扫 / 1=呼吸 / 2=极光 / 3=封面色 / 4=星点 / 5=斜扫 / 6=文字（光只在倒计时数字身上流动） */
+    /** 前奏倒计时流光样式（v1.4.5-fix12，2026-11-24 确认）：0=横扫 / 1=呼吸 / 2=极光 / 3=封面色 / 4=星点 / 5=斜扫 / 6=文字（光只在倒计时数字身上流动） */
     const val SHIMMER_STYLE_DEFAULT = 0
     const val SHIMMER_STYLE_MIN = 0
     const val SHIMMER_STYLE_MAX = 6
 
-    /** v1.4.5-fix13 C：两枚流光开关默认全开（倒计时流光为 fix11 以来的现行行为；整岛流光为老大点名新功能，装上即可见） */
+    /** v1.4.5-fix13 C：两枚流光开关默认全开（倒计时流光为 fix11 以来的现行行为；整岛流光为新增功能，装上即可见） */
     const val SHIMMER_COUNTDOWN_ENABLED_DEFAULT = true
     const val ISLAND_SHIMMER_ENABLED_DEFAULT = true
     const val DIAG_DETAILED_DEFAULT = false

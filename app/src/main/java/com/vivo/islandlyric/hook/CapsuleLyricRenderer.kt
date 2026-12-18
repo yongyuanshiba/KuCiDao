@@ -767,7 +767,7 @@ class CapsuleLyricRenderer(
         }
     }
 
-    /** vc55 摘岛（老大口径：横屏时连原厂岛一起藏）：仅当根视图当前 VISIBLE 时才藏并记原值（门检 M5——
+    /** vc55 摘岛（横屏行为规则：横屏时连原厂岛一起藏）：仅当根视图当前 VISIBLE 时才藏并记原值（门检 M5——
      * 系统自己设的 INVISIBLE 不许替它改回 VISIBLE）；已由我们藏起时不重复记账 */
     private fun hideNativeIslandForLandscapeGate() {
         val root = rootWindowRef?.get() ?: return
@@ -2959,7 +2959,7 @@ class CapsuleLyricRenderer(
         }
     }
 
-    // v1.4.5-fix10 F10-2/F10-3：波浪段时长统一纯函数（前奏与间奏共用，用户 2026-11-24 改定，Quick 裁决整数口径）：
+    // v1.4.5-fix10 F10-2/F10-3：波浪段时长统一纯函数（前奏与间奏共用，2026-11-24 调整，Quick 裁决整数口径）：
     // 段长 ≤10s → 4s；10s<段长<20s → 6s；≥20s → 8s＋每多 10s 加 6s（整数 ms 运算）；段长 ≤ 波浪时长则全程波浪
     private fun waveLeadMs(segLenMs: Long): Long = when {
         segLenMs >= Const.INTRO_WAVE_LEAD_LONG_THRESHOLD_MS ->

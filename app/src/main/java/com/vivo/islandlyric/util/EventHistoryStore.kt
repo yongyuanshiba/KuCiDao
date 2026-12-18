@@ -53,7 +53,7 @@ object EventHistoryStore {
     // v1.4.5-fix16（Quick 补件审 H-M3）：去重键按 tag 分开记，A/B 两 tag 交替时不再互相顶掉
     private val lastDiagDedupKeys = HashMap<String, String>()
 
-    // v1.4.5-fix16（Quick 补件审 H-M2＋老大定数）：诊断批量写队列——攒 5s 或满 100 行才跨进程喊一次，
+    // v1.4.5-fix16（Quick 补件审 H-M2）：诊断批量写队列——攒 5s 或满 100 行才跨进程喊一次，
     // 队列空时零调用；上限 500 行、超限丢最旧并在下一批补一行 [DIAG] dropped=N
     private val diagBatchQueue = ArrayDeque<String>()
     private var diagBatchDropped: Int = 0
@@ -63,7 +63,7 @@ object EventHistoryStore {
     @Volatile
     var detailedDiag: Boolean = false
 
-    /** v1.4.5-fix17（老大提议）：诊断日志总开关——关时 record/recordDiagOnly 全部短路、队列丢弃；Renderer 按 prefs 同步 */
+    /** v1.4.5-fix17：诊断日志总开关——关时 record/recordDiagOnly 全部短路、队列丢弃；Renderer 按 prefs 同步 */
     @Volatile
     var logEnabled: Boolean = true
 

@@ -83,7 +83,7 @@ class InterludeCountdownView(
     private val shimmerPainter = ShimmerPainter()
     // v1.4.5-fix12：流光峰值 alpha 按设置档位（0=淡 0x30 原强度 / 1=中 0x58 / 2=亮 0x88），七种样式共用此强度口径
     private var shimmerPeakAlpha: Int = 0x30
-    // v1.4.5-fix12 流光样式（老大 2026-11-24 圈定）：0 横扫 / 1 呼吸 / 2 极光 / 3 封面色 / 4 星点 / 5 斜扫 / 6 文字
+    // v1.4.5-fix12 流光样式（2026-11-24 确认）：0 横扫 / 1 呼吸 / 2 极光 / 3 封面色 / 4 星点 / 5 斜扫 / 6 文字
     private var shimmerStyle: Int = 0
 
     private fun invalidateShaderCache() {
@@ -344,7 +344,7 @@ class InterludeCountdownView(
     }
 
     /**
-     * v1.4.5-fix12 流光六样式（老大圈定）：横扫/呼吸/极光/封面色/星点/斜扫，强度档位统一调峰值 alpha。
+     * v1.4.5-fix12 流光六样式（确认）：横扫/呼吸/极光/封面色/星点/斜扫，强度档位统一调峰值 alpha。
      * 全部视图内自绘：shader 按（样式,带宽,峰值,色源）缓存、每帧只改 localMatrix 或 paint alpha，不分配对象、不用离屏位图。
      */
     private fun drawShimmer(canvas: Canvas) {

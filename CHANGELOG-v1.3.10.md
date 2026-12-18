@@ -1,6 +1,6 @@
 # VivoIslandKugouLyric v1.3.10（versionCode 30）变更说明
 
-基线版本：`v1.3.9`（保留 `compileSdk = 37`＋`android.suppressUnsupportedCompileSdk=37`、原生 `libxposed API 102` `api:102.0.0` / `service:102.0.0` 布局与 `ui/` 设置页零改动）。本次严格按 Gemini × Jasmine 合并审定方案落盘，全部改动聚焦在歌词时间轴与会话状态机，零轮询、零新增线程。
+基线版本：`v1.3.9`（保留 `compileSdk = 37`＋`android.suppressUnsupportedCompileSdk=37`、原生 `libxposed API 102` `api:102.0.0` / `service:102.0.0` 布局与 `ui/` 设置页零改动）。本次严格按 多方合并审定方案落盘，全部改动聚焦在歌词时间轴与会话状态机，零轮询、零新增线程。
 
 ## 变更摘要
 
@@ -16,7 +16,7 @@
    - `scheduleTimelineLyricFallback` 接管首句时改为先推送 `listener.onLyricLine(...)` 再调用 `exitIntroIfActive("timeline_first_vocal")`，避免空词间隙触发 `not_collapsed_music_capsule` 缩回又重扩。
 5. **P2｜`resetAndEnd` 空闲幂等早退**
    - 酷狗未运行且会话已完全空闲时直接早退，消除其他媒体会话触发的数百次冗余日志与无效写盘。
-6. **B4 / B6 / B7（Jasmine 独立审计合并项）**
+6. **B4 / B6 / B7（独立审计合并项）**
    - **B4**：`isSeekJump` 保持原判定逻辑不盲改，新增 `[SEEK_DIAG]` 日志记录 `rawPos`、`prevRawPos`、`deltaPos`、`deltaWallMs`、`driftMs` 供实机观测。
    - **B6**：将 `lastDeliveredLyric = ""` 与 `lastDeliveredWordSpans = emptyList()` 收进 `resetTrackTimingState` 本体加固契约。
    - **B7**：删除 `scheduleTimelineLyricFallback` 中未使用的死代码 `lineEndMs`。
